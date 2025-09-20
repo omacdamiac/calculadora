@@ -6,56 +6,134 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
+    interface MyCalculator {
+    }
     interface MyComponent {
         /**
-          * The first name
+          * @default ''
          */
-        "first": string;
+        "title": string;
+    }
+    interface MyDisplay {
         /**
-          * The last name
+          * @default ''
          */
-        "last": string;
+        "currentInput": string;
         /**
-          * The middle name
+          * @default ''
          */
-        "middle": string;
+        "result": string;
+    }
+    interface MyLog {
+        "log": string[];
+    }
+    interface MyTitle {
+        /**
+          * @default ''
+         */
+        "title": string;
     }
 }
+export interface MyComponentCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLMyComponentElement;
+}
 declare global {
+    interface HTMLMyCalculatorElement extends Components.MyCalculator, HTMLStencilElement {
+    }
+    var HTMLMyCalculatorElement: {
+        prototype: HTMLMyCalculatorElement;
+        new (): HTMLMyCalculatorElement;
+    };
+    interface HTMLMyComponentElementEventMap {
+        "miEvento": any;
+    }
     interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLMyComponentElementEventMap>(type: K, listener: (this: HTMLMyComponentElement, ev: MyComponentCustomEvent<HTMLMyComponentElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLMyComponentElementEventMap>(type: K, listener: (this: HTMLMyComponentElement, ev: MyComponentCustomEvent<HTMLMyComponentElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLMyComponentElement: {
         prototype: HTMLMyComponentElement;
         new (): HTMLMyComponentElement;
     };
+    interface HTMLMyDisplayElement extends Components.MyDisplay, HTMLStencilElement {
+    }
+    var HTMLMyDisplayElement: {
+        prototype: HTMLMyDisplayElement;
+        new (): HTMLMyDisplayElement;
+    };
+    interface HTMLMyLogElement extends Components.MyLog, HTMLStencilElement {
+    }
+    var HTMLMyLogElement: {
+        prototype: HTMLMyLogElement;
+        new (): HTMLMyLogElement;
+    };
+    interface HTMLMyTitleElement extends Components.MyTitle, HTMLStencilElement {
+    }
+    var HTMLMyTitleElement: {
+        prototype: HTMLMyTitleElement;
+        new (): HTMLMyTitleElement;
+    };
     interface HTMLElementTagNameMap {
+        "my-calculator": HTMLMyCalculatorElement;
         "my-component": HTMLMyComponentElement;
+        "my-display": HTMLMyDisplayElement;
+        "my-log": HTMLMyLogElement;
+        "my-title": HTMLMyTitleElement;
     }
 }
 declare namespace LocalJSX {
+    interface MyCalculator {
+    }
     interface MyComponent {
+        "onMiEvento"?: (event: MyComponentCustomEvent<any>) => void;
         /**
-          * The first name
+          * @default ''
          */
-        "first"?: string;
+        "title"?: string;
+    }
+    interface MyDisplay {
         /**
-          * The last name
+          * @default ''
          */
-        "last"?: string;
+        "currentInput"?: string;
         /**
-          * The middle name
+          * @default ''
          */
-        "middle"?: string;
+        "result"?: string;
+    }
+    interface MyLog {
+        "log"?: string[];
+    }
+    interface MyTitle {
+        /**
+          * @default ''
+         */
+        "title"?: string;
     }
     interface IntrinsicElements {
+        "my-calculator": MyCalculator;
         "my-component": MyComponent;
+        "my-display": MyDisplay;
+        "my-log": MyLog;
+        "my-title": MyTitle;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            "my-calculator": LocalJSX.MyCalculator & JSXBase.HTMLAttributes<HTMLMyCalculatorElement>;
             "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "my-display": LocalJSX.MyDisplay & JSXBase.HTMLAttributes<HTMLMyDisplayElement>;
+            "my-log": LocalJSX.MyLog & JSXBase.HTMLAttributes<HTMLMyLogElement>;
+            "my-title": LocalJSX.MyTitle & JSXBase.HTMLAttributes<HTMLMyTitleElement>;
         }
     }
 }

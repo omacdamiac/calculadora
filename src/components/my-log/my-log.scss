@@ -1,0 +1,36 @@
+.log {
+  margin-top: 16px;
+  background: #111;
+  padding: 8px;
+  border-radius: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  & h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    border-bottom: 1px solid white;
+    text-align: center;
+    padding-bottom: 3px;
+    margin-bottom: 15px;
+  }
+
+  & ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  & li {
+    font-size: 13px;
+    margin-bottom: 4px;
+    padding: 2px;
+&:nth-child(odd) {
+  background-color: ghostwhite; 
+  color: #333;
+}
+&:nth-child(even) {
+  background-color: #000; 
+  color: #fff;
+}
+  }
+}

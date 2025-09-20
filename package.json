@@ -46,5 +46,10 @@
     "jest-cli": "^29.7.0",
     "puppeteer": "^24.3.0"
   },
-  "license": "MIT"
+  "keywords": ["stencil", "webcomponents", "ui", "library", "calculator"],
+  "author": "Omar Villavicencio",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }
