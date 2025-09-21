@@ -1,4 +1,4 @@
-import { Component, Event, EventEmitter, Prop, State, h } from '@stencil/core';
+import { Component, Event, EventEmitter, State, h } from '@stencil/core';
 // import { format } from '../../utils/utils';
 
 @Component({
@@ -7,7 +7,6 @@ import { Component, Event, EventEmitter, Prop, State, h } from '@stencil/core';
   shadow: true,
 })
 export class MyComponent {
-  @Prop() title: string = '';
   @State() currentInput: string = '';
   @State() result: string = '';
   @State() log: string[] = [];

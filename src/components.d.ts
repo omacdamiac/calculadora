@@ -6,13 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
-    interface MyCalculator {
-    }
     interface MyComponent {
-        /**
-          * @default ''
-         */
-        "title": string;
     }
     interface MyDisplay {
         /**
@@ -28,10 +22,6 @@ export namespace Components {
         "log": string[];
     }
     interface MyTitle {
-        /**
-          * @default ''
-         */
-        "title": string;
     }
 }
 export interface MyComponentCustomEvent<T> extends CustomEvent<T> {
@@ -39,12 +29,6 @@ export interface MyComponentCustomEvent<T> extends CustomEvent<T> {
     target: HTMLMyComponentElement;
 }
 declare global {
-    interface HTMLMyCalculatorElement extends Components.MyCalculator, HTMLStencilElement {
-    }
-    var HTMLMyCalculatorElement: {
-        prototype: HTMLMyCalculatorElement;
-        new (): HTMLMyCalculatorElement;
-    };
     interface HTMLMyComponentElementEventMap {
         "miEvento": any;
     }
@@ -81,7 +65,6 @@ declare global {
         new (): HTMLMyTitleElement;
     };
     interface HTMLElementTagNameMap {
-        "my-calculator": HTMLMyCalculatorElement;
         "my-component": HTMLMyComponentElement;
         "my-display": HTMLMyDisplayElement;
         "my-log": HTMLMyLogElement;
@@ -89,14 +72,8 @@ declare global {
     }
 }
 declare namespace LocalJSX {
-    interface MyCalculator {
-    }
     interface MyComponent {
         "onMiEvento"?: (event: MyComponentCustomEvent<any>) => void;
-        /**
-          * @default ''
-         */
-        "title"?: string;
     }
     interface MyDisplay {
         /**
@@ -112,13 +89,8 @@ declare namespace LocalJSX {
         "log"?: string[];
     }
     interface MyTitle {
-        /**
-          * @default ''
-         */
-        "title"?: string;
     }
     interface IntrinsicElements {
-        "my-calculator": MyCalculator;
         "my-component": MyComponent;
         "my-display": MyDisplay;
         "my-log": MyLog;
@@ -129,7 +101,6 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-calculator": LocalJSX.MyCalculator & JSXBase.HTMLAttributes<HTMLMyCalculatorElement>;
             "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
             "my-display": LocalJSX.MyDisplay & JSXBase.HTMLAttributes<HTMLMyDisplayElement>;
             "my-log": LocalJSX.MyLog & JSXBase.HTMLAttributes<HTMLMyLogElement>;

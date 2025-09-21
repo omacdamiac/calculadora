@@ -5,14 +5,29 @@
 <!-- Auto Generated Below -->
 
 
-## Properties
+## Events
 
-| Property | Attribute | Description     | Type     | Default     |
-| -------- | --------- | --------------- | -------- | ----------- |
-| `first`  | `first`   | The first name  | `string` | `undefined` |
-| `last`   | `last`    | The last name   | `string` | `undefined` |
-| `middle` | `middle`  | The middle name | `string` | `undefined` |
+| Event      | Description | Type               |
+| ---------- | ----------- | ------------------ |
+| `miEvento` |             | `CustomEvent<any>` |
 
+
+## Dependencies
+
+### Depends on
+
+- [my-title](../my-title)
+- [my-display](../my-display)
+- [my-log](../my-log)
+
+### Graph
+```mermaid
+graph TD;
+  my-component --> my-title
+  my-component --> my-display
+  my-component --> my-log
+  style my-component fill:#f9f,stroke:#333,stroke-width:4px
+```
 
 ----------------------------------------------
 
